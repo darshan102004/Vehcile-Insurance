@@ -1,0 +1,1255 @@
+
+1 => profile management  -  form
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Management Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="date"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group input[type="tel"]:focus,
+        .form-group input[type="date"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .form-group input[type="file"] {
+            padding: 3px;
+        }
+        .form-group .profile-pic {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .form-group .profile-pic img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid #007bff;
+            object-fit: cover;
+        }
+        .form-group .upload-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .form-group .upload-btn:hover {
+            background-color: #0056b3;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Profile Management</h2>
+    <form>
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" required>
+        </div>
+        <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+        </div>
+        <div class="form-group">
+            <label for="license">Driver's License Number</label>
+            <input type="text" id="license" name="license" required>
+        </div>
+        <div class="form-group">
+            <label for="profilePic">Profile Picture</label>
+            <div class="profile-pic">
+                <img id="profilePicPreview" src="https://via.placeholder.com/100" alt="Profile Picture">
+            </div>
+            <input type="file" id="profilePic" name="profilePic" accept="image/*" onchange="previewImage(event)">
+        </div>
+        <button type="submit" class="btn-submit">Update Profile</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+<script>
+    function previewImage(event) {
+        const file = event.target.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('profilePicPreview').src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+</script>
+
+</body>
+</html>
+
+
+-----------------------------------------------------------------------------------------------------------------------
+
+2 => vechicle information form
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Information Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group input[type="tel"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group input[type="tel"]:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Vehicle Information</h2>
+    <form>
+        <div class="form-group">
+            <label for="make">Vehicle Make</label>
+            <input type="text" id="make" name="make" required>
+        </div>
+        <div class="form-group">
+            <label for="model">Vehicle Model</label>
+            <input type="text" id="model" name="model" required>
+        </div>
+        <div class="form-group">
+            <label for="year">Year of Manufacture</label>
+            <input type="number" id="year" name="year" min="1886" max="2023" required>
+        </div>
+        <div class="form-group">
+            <label for="vin">Vehicle Identification Number (VIN)</label>
+            <input type="text" id="vin" name="vin" required>
+        </div>
+        <div class="form-group">
+            <label for="license">License Plate Number</label>
+            <input type="text" id="license" name="license" required>
+        </div>
+        <div class="form-group">
+            <label for="color">Color</label>
+            <input type="text" id="color" name="color" required>
+        </div>
+        <div class="form-group">
+            <label for="mileage">Mileage (in miles)</label>
+            <input type="number" id="mileage" name="mileage" required>
+        </div>
+        <button type="submit" class="btn-submit">Add/Update Vehicle</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------
+
+
+3 => Insurance Policy Application Form
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Policy Application Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Insurance Policy Application</h2>
+    <form>
+        <div class="form-group">
+            <label for="policyType">Policy Type</label>
+            <select id="policyType" name="policyType" required>
+                <option value="" disabled selected>Select Policy Type</option>
+                <option value="comprehensive">Comprehensive</option>
+                <option value="thirdParty">Third Party</option>
+                <option value="collision">Collision</option>
+                <option value="personalInjury">Personal Injury Protection</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="coverageAmount">Coverage Amount</label>
+            <input type="number" id="coverageAmount" name="coverageAmount" required>
+        </div>
+        <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" name="startDate" required>
+        </div>
+        <div class="form-group">
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate" name="endDate" required>
+        </div>
+        <div class="form-group">
+            <label for="premiumAmount">Premium Amount</label>
+            <input type="number" id="premiumAmount" name="premiumAmount" required>
+        </div>
+        <div class="form-group">
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod" name="paymentMethod" required>
+                <option value="" disabled selected>Select Payment Method</option>
+                <option value="creditCard">Credit Card</option>
+                <option value="bankTransfer">Bank Transfer</option>
+                <option value="paypal">PayPal</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-submit">Apply for Policy</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+---------------------------------------------------------------------------------------------------
+4 => Policy Renewal Form
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Renewal Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Policy Renewal</h2>
+    <form>
+        <div class="form-group">
+            <label for="policyNumber">Policy Number</label>
+            <input type="text" id="policyNumber" name="policyNumber" required>
+        </div>
+        <div class="form-group">
+            <label for="renewalStartDate">Renewal Start Date</label>
+            <input type="date" id="renewalStartDate" name="renewalStartDate" required>
+        </div>
+        <div class="form-group">
+            <label for="renewalEndDate">Renewal End Date</label>
+            <input type="date" id="renewalEndDate" name="renewalEndDate" required>
+        </div>
+        <div class="form-group">
+            <label for="updatedCoverage">Updated Coverage Amount</label>
+            <input type="number" id="updatedCoverage" name="updatedCoverage" required>
+        </div>
+        <div class="form-group">
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod" name="paymentMethod" required>
+                <option value="" disabled selected>Select Payment Method</option>
+                <option value="creditCard">Credit Card</option>
+                <option value="bankTransfer">Bank Transfer</option>
+                <option value="paypal">PayPal</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-submit">Renew Policy</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+---------------------------------------------------------------------------------------------------
+
+5 => Claims Submission Form
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims Submission Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="date"]:focus,
+        .form-group textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .form-group input[type="file"] {
+            padding: 3px;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Claims Submission</h2>
+    <form>
+        <div class="form-group">
+            <label for="policyNumber">Policy Number</label>
+            <input type="text" id="policyNumber" name="policyNumber" required>
+        </div>
+        <div class="form-group">
+            <label for="incidentDate">Date of Incident</label>
+            <input type="date" id="incidentDate" name="incidentDate" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description of Incident</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="supportingDocuments">Upload Supporting Documents</label>
+            <input type="file" id="supportingDocuments" name="supportingDocuments" accept="image/*,.pdf" multiple required>
+        </div>
+        <button type="submit" class="btn-submit">Submit Claim</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+6 => Claims Status Inquiry Form
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims Status Inquiry Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Claims Status Inquiry</h2>
+    <form>
+        <div class="form-group">
+            <label for="policyNumber">Policy Number</label>
+            <input type="text" id="policyNumber" name="policyNumber" required>
+        </div>
+        <div class="form-group">
+            <label for="claimNumber">Claim Number</label>
+            <input type="text" id="claimNumber" name="claimNumber" required>
+        </div>
+        <button type="submit" class="btn-submit">Check Status</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+7 => Payment Form
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .card-details {
+            display: none; /* Initially hidden */
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Payment Form</h2>
+    <form id="paymentForm">
+        <div class="form-group">
+            <label for="policyNumber">Policy Number</label>
+            <input type="text" id="policyNumber" name="policyNumber" required>
+        </div>
+        <div class="form-group">
+            <label for="paymentAmount">Payment Amount</label>
+            <input type="number" id="paymentAmount" name="paymentAmount" required>
+        </div>
+        <div class="form-group">
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod" name="paymentMethod" required onchange="toggleCardDetails()">
+                <option value="" disabled selected>Select Payment Method</option>
+                <option value="creditCard">Credit Card</option>
+                <option value="paypal">PayPal</option>
+            </select>
+        </div>
+        <div class="form-group card-details" id="cardDetails">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+            <label for="expiryDate">Expiry Date</label>
+            <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" required>
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" name="cvv" placeholder="123" required>
+        </div>
+        <button type="submit" class="btn-submit">Make Payment</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+<script>
+    function toggleCardDetails() {
+        const paymentMethod = document.getElementById('paymentMethod').value;
+        const cardDetails = document.getElementById('cardDetails');
+        if (paymentMethod === 'creditCard') {
+            cardDetails.style.display = 'block'; // Show card details
+        } else {
+            cardDetails.style.display = 'none'; // Hide card details
+        }
+    }
+</script>
+
+</body>
+</html>
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+8 => Admin Login Form
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Admin Login</h2>
+    <form>
+        <div class="form-group">
+            <label for="username">Admin Username</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-submit">Login</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+-----------------------------------------------------------------------------------------------------------------------------------
+9 => Admin Dashboard Forms
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn-submit {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Admin Dashboard</h2>
+
+    <!-- Policy Management Section -->
+    <div class="section">
+        <h3>Policy Management</h3>
+        <div class="grid">
+            <div class="form-group">
+                <label for="policyView">View Policies</label>
+                <input type="text" id="policyView" placeholder="Search Policies...">
+            </div>
+            <div class="form-group">
+                <label for="policyEdit">Edit Policy</label>
+                <input type="text" id="policyEdit" placeholder="Enter Policy ID to Edit">
+                <button class="btn-submit">Edit</button>
+            </div>
+            <div class="form-group">
+                <label for="policyDelete">Delete Policy</label>
+                <input type="text" id="policyDelete" placeholder="Enter Policy ID to Delete">
+                <button class="btn-submit">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Claims Management Section -->
+    <div class="section">
+        <h3>Claims Management</h3>
+        <div class="grid">
+            <div class="form-group">
+                <label for="claimsView">View Claims</label>
+                <input type="text" id="claimsView" placeholder="Search Claims...">
+            </div>
+            <div class="form-group">
+                <label for="claimsApprove">Approve Claim</label>
+                <input type="text" id="claimsApprove" placeholder="Enter Claim ID to Approve">
+                <button class="btn-submit">Approve</button>
+            </div>
+            <div class="form-group">
+                <label for="claimsReject">Reject Claim</label>
+                <input type="text" id="claimsReject" placeholder="Enter Claim ID to Reject">
+                <button class="btn-submit">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Section -->
+    <div class="section">
+        <h3>User Management</h3>
+        <div class="grid">
+            <div class="form-group">
+                <label for="usersView">View Users</label>
+                <input type="text" id="usersView" placeholder="Search Users...">
+            </div>
+            <div class="form-group">
+                <label for="usersEdit">Edit User</label>
+                <input type="text" id="usersEdit" placeholder="Enter User ID to Edit">
+                <button class="btn-submit">Edit</button>
+            </div>
+            <div class="form-group">
+                <label for="usersDelete">Delete User</label>
+                <input type="text" id="usersDelete" placeholder="Enter User ID to Delete">
+                <button class="btn-submit">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Generation Section -->
+    <div class="section">
+        <h3>Reports Generation</h3>
+        <div class="grid">
+            <div class="form-group">
+                <label for="reportType">Select Report Type</label>
+                <select id="reportType">
+                    <option value="policies">Policies</option>
+                    <option value="claims">Claims</option>
+                    <option value="payments">Payments</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="reportDate">Select Date Range</label>
+                <input type="text" id="reportDate" placeholder="MM/DD/YYYY - MM/DD/YYYY">
+            </div>
+            <div class="form-group">
+                <button class="btn-submit">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+
+10 => Document Upload Form
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Upload Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group select,
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .form-group select:focus,
+        .form-group input[type="file"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Document Upload</h2>
+    <form>
+        <div class="form-group">
+            <label for="documentType">Document Type</label>
+            <select id="documentType" name="documentType" required>
+                <option value="" disabled selected>Select Document Type</option>
+                <option value="idProof">ID Proof</option>
+                <option value="addressProof">Address Proof</option>
+                <option value="incomeProof">Income Proof</option>
+                <option value="vehicleRegistration">Vehicle Registration</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="uploadFile">Upload File</label>
+            <input type="file" id="uploadFile" name="uploadFile" accept="image/*,.pdf" required>
+        </div>
+        <button type="submit" class="btn-submit">Upload Document</button>
+    </form>
+    <div class="footer">
+        <p>&copy; 2023 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+

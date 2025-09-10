@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Insurance Overview</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* Center all content vertically and horizontally */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('D:\\Web Browser\\car4.jpg'); /* Optional: Set background image */
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            margin: 0; /* Removes default body margin */
+        }
+        /* Header styling */
+        header {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+        /* Section styling */
+        section {
+            width: 80%;
+            max-width: 800px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8); /* White background with slight transparency */
+            border-radius: 10px;
+            margin-top: 80px; /* Creates space below the fixed header */
+            text-align: center;
+        }
+        /* Title styling for Company Overview */
+        h1 {
+            color: #343a40;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        h2 {
+            color: #343a40;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        /* Styling for lists */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        ul li {
+            font-size: 18px;
+            color: #495057;
+            margin: 5px 0;
+        }
+        /* Register Button Styling */
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background-color: #218838;
+        }
+        /* Fix Register Button at the bottom center */
+        #register .button {
+            position: fixed;
+            bottom: 20px; /* Adjust this value to change the distance from the bottom */
+            left: 50%;
+            transform: translateX(-50%); /* Centers the button horizontally */
+            z-index: 200; /* Ensures the button stays above other content */
+        }
+        footer {
+            width: 100%;
+            text-align: center;
+            background-color: #343a40;
+            color: white;
+            padding: 10px 0;
+            position: static; /* Changed to static to let it stay at the bottom */
+        }
+    </style>
+    <link rel="icon" href="D:\\Web Browser\\pexels-jesse-zheng-1213294.jpg" type="image/x-icon">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#overview">Company Overview</a></li>
+                <li><a href="Login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Company Overview Section -->
+    <section id="overview">
+        <h1>Welcome to Safe Vehicle Insurance</h1>
+        <p>Welcome to Online vechicle  insurance paragraph for  website homepage</p>
+        <h2>Why Choose Us?</h2>
+        <ul>
+            <li>Save Upto 90% On your car Insurance </li>
+            <li>100% Paper less</li>
+            <li>24/7 Cliam Notification</li>
+            <li>Drive safe and be rest assured</li>
+        </ul>
+        <p>We are committed to ensuring that your travel experience is smooth, fun, and unforgettable. Let us help you explore the world!</p>
+        <p>At Safe Journey Travels, we take pride in having a vast fleet of vehicles that cater to every type of journey, whether you're looking for a quick city ride or a long-distance adventure. Our company operates a wide range of transportation options, from luxury coaches to minibuses and sedans, ensuring that every customer finds the perfect vehicle for their travel needs. Each of our vehicles is well-maintained, modern, and equipped with the latest amenities to provide a comfortable and safe journey.</p>
+    </section>
+    <!-- Registration Section -->
+    <section id=" Sign Up ">
+        <h2>Join Us Today</h2>
+        <p>Become a part of the Safe Journy Travels family and explore amazing travel opportunities with us. Sign up now to receive exclusive offers and personalized travel packages!</p>
+        <a href="Signup.html" class="button">Register Now</a>
+    </section>
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Safe Vehicle Insurance. All rights Get Policy.</p>
+    </footer>
+    <p></p>
+</body>
+</html>

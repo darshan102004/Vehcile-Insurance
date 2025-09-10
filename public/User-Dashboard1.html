@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - User</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1630573738309-2fddf03e4ceb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(20, 20, 20, 0.95);
+            padding: 30px 20px;
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            transition: width 0.3s ease;
+        }
+
+        .sidebar:hover {
+            width: 300px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff4d00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .sidebar .profile-pic img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #ff4d00;
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .sidebar .profile-pic img:hover {
+            transform: scale(1.1);
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px;
+            display: block;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar ul li a:hover {
+            background: linear-gradient(45deg, #ff4d00, #ff8c00);
+            transform: translateX(10px);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        .taskbar {
+            background: linear-gradient(90deg, #ff4d00, #ff8c00);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(255, 77, 0, 0.3);
+        }
+
+        .taskbar h1 {
+            font-size: 2em;
+            letter-spacing: 1px;
+        }
+
+        .form-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .one, .two, .three, .four {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 77, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .one:hover, .two:hover, .three:hover, .four:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 20px rgba(255, 77, 0, 0.2);
+        }
+
+        .one img, .two img, .three img, .four img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .one p, .two p, .three p, .four p {
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+            }
+            .sidebar:hover {
+                width: 250px;
+            }
+            .sidebar h2 {
+                font-size: 1.2em;
+            }
+        }
+
+        .logout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(45deg, #ff4d00, #ff8c00);
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background: linear-gradient(45deg, #ff8c00, #ff4d00);
+            transform: translateX(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>User Dashboard</h2>
+            <div class="profile-pic">
+                <img id="profilePicPreview" src="https://via.placeholder.com/120" alt="Profile Picture">
+            </div>
+            <ul>
+                <li><a href="Profile1.html">Profile</a></li>
+                <li><a href="VehicleInfo.html">Vehicle Info</a></li>
+                <li><a href="PolicyApplication.html">New Policy</a></li>
+                <li><a href="PolicyRenewal.html">Policy Renewal</a></li>
+                <li><a href="Claim-Submission.html">Policy Claims</a></li>
+                <li><a href="Claim-Status.html">Claims Status</a></li>
+                <li><a href="Payment.html">Payment</a></li>
+                <li><a href="DocumentUpload.html">Document Upload</a></li>
+            </ul>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="taskbar">
+                <h1>Online Vehicle Insurance Management</h1>
+            </header>
+            <div class="form-section">
+                <div class="one">
+                    <img src="Designer (5).jpeg" alt="Thar One">
+                    <p>Explore comprehensive insurance plans for your Thar with real-time quotes and instant coverage.</p>
+                    <div id="policiesList"></div>
+                </div>
+                <div class="two">
+                    <img src="Designer (4).jpeg" alt="Thar Two">
+                    <p>Track your claims with our advanced monitoring system and get updates instantly.</p>
+                </div>
+                <div class="three">
+                    <img src="Designer (9).jpeg" alt="Thar Three">
+                    <p>Renew your policy seamlessly with our one-click renewal system.</p>
+                </div>
+                <div class="four">
+                    <img src="Designer (12).jpeg" alt="Thar Four">
+                    <p>Upload documents securely with our encrypted storage solution.</p>
+                    <div id="vehiclesList"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function loadDashboard() {
+            try {
+                const username = localStorage.getItem('username'); // Assumes username is stored after login
+                if (!username) {
+                    alert('Please log in to view your dashboard.');
+                    window.location.href = '/Home.html'; // Redirect to login if not authenticated
+                    return;
+                }
+
+                const response = await fetch(`/user-dashboard?username=${username}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to load dashboard data');
+                }
+
+                // Update profile picture
+                if (data.user.profilePic) {
+                    document.getElementById('profilePicPreview').src = data.user.profilePic;
+                }
+
+                // Display policies
+                const policiesList = document.getElementById('policiesList');
+                policiesList.innerHTML = '<h4>Your Policies</h4>';
+                if (data.policies && data.policies.length > 0) {
+                    data.policies.forEach(policy => {
+                        policiesList.innerHTML += `
+                            <p>Policy: ${policy.policyType} - ${policy.policyNumber} ($${policy.coverageAmount})</p>
+                        `;
+                    });
+                } else {
+                    policiesList.innerHTML += '<p>No policies found.</p>';
+                }
+
+                // Display vehicles
+                const vehiclesList = document.getElementById('vehiclesList');
+                vehiclesList.innerHTML = '<h4>Your Vehicles</h4>';
+                if (data.vehicles && data.vehicles.length > 0) {
+                    data.vehicles.forEach(vehicle => {
+                        vehiclesList.innerHTML += `
+                            <p>${vehicle.make} ${vehicle.model} (${vehicle.year}) - VIN: ${vehicle.vin}</p>
+                        `;
+                    });
+                } else {
+                    vehiclesList.innerHTML += '<p>No vehicles found.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                alert('Error loading dashboard: ' + error.message);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('username');
+            window.location.replace('/');
+        }
+
+        // Load dashboard data when the page loads
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+
+        // Remove previous irrelevant script (btn-submit and report-related code)
+    </script>
+
+    <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'92b224b7fe34b06f',t:'MTc0Mzc4MzczNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Renewal Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgb(255, 0, 0);
+        }
+        h2 {
+            text-align: center;
+            color: #ff0000;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ff0000;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group select {
+            width:95%;
+            padding: 10px;
+            border: 1px solid #ff0000;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        input:hover{
+            filter: drop-shadow(0 0 0.4em #ff0000);
+            transition: 0.3s;
+        }
+        select:hover{
+            filter: drop-shadow(0 0 0.4em #ff0000);
+            transition: 0.3s;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group select:focus {
+            border-color: #ff0000;
+            outline: none;
+        }
+        .btn-submit {
+            width: 50%;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #ff0000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Policy Renewal</h2>
+    <form action="/renew-policy" method="POST">
+        <div class="form-group">
+            <label for="policyNumber">Policy Number</label>
+            <input type="text" id="policyNumber" name="policyNumber" required>
+        </div>
+        <div class="form-group">
+            <label for="renewalStartDate">Renewal Start Date</label>
+            <input type="date" id="renewalStartDate" name="renewalStartDate" required>
+        </div>
+        <div class="form-group">
+            <label for="renewalEndDate">Renewal End Date</label>
+            <input type="date" id="renewalEndDate" name="renewalEndDate" required>
+        </div>
+        <div class="form-group">
+            <label for="updatedCoverage">Updated Coverage Amount</label>
+            <input type="number" id="updatedCoverage" name="updatedCoverage" required>
+        </div>
+        <div class="form-group">
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod" name="paymentMethod" required>
+                <option value="" disabled selected>Select Payment Method</option>
+                <option value="creditCard">Credit Card</option>
+                <option value="bankTransfer">Bank Transfer</option>
+                <option value="paypal">PayPal</option>
+            </select>
+        </div>
+        <center><button type="submit" class="btn-submit">Renew Policy</button></center>
+    </form>
+    <div class="footer">
+        <p>&copy; 2026 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>

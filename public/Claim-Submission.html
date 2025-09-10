@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims Submission - Fanta Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1502877338535-766e3e36e3d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.1); /* Transparent glass effect */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(242, 140, 56, 0.3); /* Fanta orange shadow */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #F28C38; /* Fanta orange */
+            font-size: 2.3em;
+            margin-bottom: 35px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px rgba(242, 140, 56, 0.6);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(242, 140, 56, 0.3);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input[type="text"]:hover,
+        .form-group input[type="date"]:hover,
+        .form-group textarea:hover {
+            border-color: #F28C38;
+            box-shadow: 0 0 10px rgba(242, 140, 56, 0.4);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="date"]:focus,
+        .form-group textarea:focus {
+            border-color: #F28C38;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(242, 140, 56, 0.5);
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px dashed #F28C38;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .form-group input[type="file"]:hover {
+            border-color: #ffaa5e; /* Lighter Fanta shade */
+            box-shadow: 0 0 10px rgba(242, 140, 56, 0.4);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #F28C38, #ffaa5e); /* Fanta gradient */
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(242, 140, 56, 0.4);
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #ffaa5e, #F28C38);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(242, 140, 56, 0.6);
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+        }
+
+        .btn-submit:hover::before {
+            width: 250%;
+            height: 250%;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #fff;
+            font-size: 0.9em;
+            text-shadow: 0 0 5px rgba(242, 140, 56, 0.2);
+        }
+
+        /* Glass Reflection Effect */
+        .container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(242, 140, 56, 0.1) 0%,
+                transparent 50%
+            );
+            transform: rotate(45deg);
+            pointer-events: none;
+            animation: glare 12s linear infinite;
+        }
+
+        @keyframes glare {
+            0% { transform: translate(-50%, -50%) rotate(45deg); }
+            100% { transform: translate(50%, 50%) rotate(45deg); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 20px;
+                padding: 30px;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            .btn-submit {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Claims Submission</h2>
+    <form action="submit-claim" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="policyNumber">Policy Number</label>
+            <input type="text" id="policyNumber" name="policyNumber" placeholder="Enter Policy Number" required>
+        </div>
+        <div class="form-group">
+            <label for="incidentDate">Date of Incident</label>
+            <input type="date" id="incidentDate" name="incidentDate" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description of Incident</label>
+            <textarea id="description" name="description" rows="4" placeholder="Describe the incident..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="supportingDocuments">Upload Supporting Documents</label>
+            <input type="file" id="supportingDocuments" name="supportingDocuments" accept="image/*,.pdf" multiple required>
+        </div>
+        <button type="submit" class="btn-submit">Submit Claim</button>
+    </form>
+    <div class="footer">
+        <p>© 2026 Vehicle Insurance Management</p>
+    </div>
+</div>
+
+</body>
+</html>

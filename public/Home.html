@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Insurance Overview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                        url('car4.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        header {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ff1a1a;
+            text-decoration: underline;
+        }
+
+        section {
+            width: 80%;
+            max-width: 800px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff1a1a;
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 26, 26, 0.6);
+        }
+
+        h2 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p, ul li {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .login-section {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .login-button {
+            background: linear-gradient(135deg, #ff1a1a, #ff6666);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 26, 26, 0.4);
+        }
+
+        .login-button:hover {
+            background: linear-gradient(135deg, #ff6666, #ff1a1a);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 26, 26, 0.6);
+        }
+
+        .register-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .register-button:hover {
+            background-color: #218838;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 480px) {
+            section {
+                margin: 15px;
+                padding: 20px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 22px;
+            }
+            .login-button {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+            .login-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#overview">Company Overview</a></li>
+                <li><a href="#" onclick="navigateTo('/Login.html')" class="nav-login">User Login</a></li>
+                <li><a href="#" onclick="navigateTo('/adminlogin.html')" class="nav-login">Admin Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="overview">
+        <h1>Welcome to Safe Vehicle Insurance</h1>
+        <p>Protect your journey with our comprehensive vehicle insurance solutions.</p>
+        <h2>Why Choose Us?</h2>
+        <ul>
+            <li>Save up to 90% on your car insurance</li>
+            <li>100% paperless process</li>
+            <li>24/7 claim notification</li>
+            <li>Drive safe and rest assured</li>
+        </ul>
+        <p>We are committed to ensuring your travel experience is smooth, safe, and worry-free. Let us help you secure your vehicle today!</p>
+    </section>
+
+    <section id="login">
+        <h2>Access Your Account</h2>
+        <p>Log in as a user or admin to manage your insurance policies or oversee operations.</p>
+        <div class="login-section">
+            <button class="login-button" onclick="navigateTo('/Login.html')">User Login</button>
+            <button class="login-button" onclick="navigateTo('/adminlogin.html')">Admin Login</button>
+        </div>
+    </section>
+
+    <section id="signup">
+        <h2>Join Us Today</h2>
+        <p>Become a part of the Safe Vehicle Insurance family and explore our exclusive offers.</p>
+        <a href="/Signup.html" class="register-button">Register Now</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Safe Vehicle Insurance. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function navigateTo(url) {
+            window.location.replace(url); // Prevents adding to history stack
+        }
+    </script>
+</body>
+</html>
